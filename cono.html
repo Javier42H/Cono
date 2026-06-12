@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deporte Total | Zona Deportiva</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Imágenes responsivas por defecto */
+img{
+    max-width:100%;
+    height:auto;
+    display:block;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(90deg,#0f172a,#1e3a8a,#2563eb);
+    padding:25px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+
+header h1{
+    font-size:45px;
+    color:#38bdf8;
+}
+
+header p{
+    margin-top:10px;
+    font-size:18px;
+}
+
+/* NAVBAR */
+nav{
+    background:#111827;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    flex-wrap:wrap;
+}
+
+nav ul li{
+    margin:10px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:8px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+nav ul li a:hover{
+    background:#2563eb;
+}
+
+/* HERO */
+.hero{
+    background:url('https://images.unsplash.com/photo-1508098682722-e99c643e7485?q=80&w=1200&auto=format&fit=crop') center/cover;
+    height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.hero-text{
+    background:rgba(0,0,0,0.6);
+    padding:30px;
+    border-radius:15px; /* <-- agregué border-radius que faltaba */
+}
+
+.hero-text h2{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+.hero-text button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero-text button:hover{
+    background:#1d4ed8;
+}
+
+section{
+    padding:50px 20px;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:35px;
+    color:#38bdf8;
+}
+
+/* NOTICIAS */
+.noticias-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.noticia{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    transition:0.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.noticia:hover{
+    transform:translateY(-5px);
+}
+
+.noticia img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+/* VIDEO */
+.video-container{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+}
+
+iframe{
+    width:90%;
+    max-width:900px;
+    height:500px;
+    border:none;
+    border-radius:15px;
+}
+
+/* CANALES */
+.canales{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.canal{
+    background:linear-gradient(135deg,#0f172a,#111827);
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    transition:0.35s;
+    box-shadow:0 6px 18px rgba(2,6,23,0.6);
+}
+
+.canal:hover{
+    transform:scale(1.05);
+}
+
+.canal a{
+    display:inline-block;
+    margin-top:10px;
+    color:#0f172a;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.canal .icono-canal{
+    font-size:44px;
+    color:#38bdf8;
+    margin-bottom:12px;
+}
+
+.btn-canal{
+    display:inline-block;
+    background:linear-gradient(90deg,#38bdf8,#2563eb);
+    color:white;
+    padding:10px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.25s;
+}
+
+.btn-canal:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 14px rgba(37,99,235,0.25);
+}
+
+/* TIENDA */
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.producto{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+.producto img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.producto h3{
+    margin:15px 0 10px;
+}
+
+.precio{
+    font-size:22px;
+    color:#22c55e;
+    margin-bottom:10px;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+/* CARRITO */
+#carrito{
+    background:#111827;
+    padding:25px;
+    border-radius:15px;
+    margin-top:30px;
+}
+
+#lista-carrito li{
+    margin:10px 0;
+}
+
+#registro-compras{
+    margin-top:20px;
+    padding:20px;
+    background:#111827;
+    border-radius:15px;
+}
+
+#registro-compras h4{
+    margin-bottom:12px;
+    color:#38bdf8;
+}
+
+#lista-compras-registradas{
+    list-style:none;
+    padding-left:0;
+}
+
+#lista-compras-registradas li{
+    margin:8px 0;
+    color:#e2e8f0;
+}
+
+/* EVENTOS */
+.eventos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.evento{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+/* CONTACTO */
+.contacto-box{
+    max-width:700px;
+    margin:20px auto 0;
+    padding:25px;
+    background:#111827;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    line-height:1.8;
+}
+
+.contacto-box p{
+    font-size:18px;
+    color:#e2e8f0;
+}
+
+.contacto-box p strong{
+    color:#38bdf8;
+}
+
+/* FOOTER */
+footer{
+    background:#111827;
+    text-align:center;
+    padding:25px;
+    margin-top:40px;
+}
+
+footer .redes a{
+    color:white;
+    margin:0 10px;
+    font-size:24px;
+    transition:0.3s;
+}
+
+footer .redes a:hover{
+    color:#38bdf8;
+}
+
+@media(max-width:768px){
+    .hero-text h2{
+        font-size:30px;
+    }
+
+    iframe{
+        height:300px;
+    }
+}
+
+/* ================= NOTICIA VISIBLE ================= */
+#noticia-local{
+    padding:50px 20px;
+}
+
+.noticia-visible{
+    max-width:1000px;
+    margin:auto;
+    background:#111827;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+
+.noticia-visible img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+}
+
+/* Carrusel: forzar altura uniforme y recorte adecuado */
+.carousel-inner img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+@media(max-width:768px){
+    .carousel-inner img{
+        height:250px;
+    }
+}
+
+.contenido-noticia{
+    padding:25px;
+}
+
+.contenido-noticia h3{
+    font-size:35px;
+    margin-bottom:20px;
+    color:#38bdf8;
+}
+
+.contenido-noticia p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:15px;
+    color:#e2e8f0;
+}
+
+.fecha-noticia{
+    display:inline-block;
+    margin-top:10px;
+    background:#2563eb;
+    padding:10px 15px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .noticia-visible img{
+        height:250px;
+    }
+
+    .contenido-noticia h3{
+        font-size:25px;
+    }
+
+    .contenido-noticia p{
+        font-size:16px;
+    }
+}
+
+/* CARRITO */
+#carrito{
+    margin-top:40px;
+    background:#111827;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+#lista-carrito{
+    list-style:none;
+    margin-top:20px;
+}
+
+#lista-carrito li{
+    background:#1e293b;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.resumen-carrito{
+    margin-top:20px;
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+    line-height:2;
+}
+
+.acciones-carrito{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.acciones-carrito input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.pago-tarjeta input{
+    background:#0b1220;
+    color:#e2e8f0;
+}
+.pago-tarjeta button{
+    margin-top:6px;
+}
+
+/* REGISTRO */
+#registro{
+    margin-top:40px;
+    background:#111827;
+    padding:25px;
+    border-radius:15px;
+    overflow-x:auto;
+}
+
+#registro table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+#registro th{
+    background:#2563eb;
+    padding:12px;
+}
+
+#registro td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #334155;
+}
+
+#registro tr:hover{
+    background:#1e293b;
+}
+
+.btn-eliminar{
+    background:red;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.btn-eliminar:hover{
+    background:darkred;
+}
+</style>
+</head>
+<body>
+
+<header id="inicio">
+    <h1><i class="fa-solid fa-futbol"></i> DEPORTE TOTAL</h1>
+    <p>Noticias, tienda y entretenimiento deportivo en un solo lugar</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#noticias">Noticias</a></li>
+        <li><a href="#canales">Canales</a></li>
+        <li><a href="#tienda">Tienda</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h2>La Mejor Zona Deportiva</h2>
+        <p>Disfruta noticias, partidos, videos y tienda online</p>
+        <button onclick="document.getElementById('tienda').scrollIntoView()">Ir a la Tienda</button>
+    </div>
+</section>
+
+<!-- ================= NOTICIA DESTACADA ================= -->
+<section id="noticia-local">
+    <h2 class="titulo">NOTICIA DEPORTIVA DESTACADA</h2>
+    <div class="noticia-visible">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/FC_Barcelona_Team_2%2C_2011.jpg" alt="FC Barcelona equipo 2026">
+        <p style="font-size:12px;color:#9ca3af;margin-top:8px;margin-left:10px;">Foto: <a href="https://commons.wikimedia.org/wiki/File:FC_Barcelona_Team_2,_2011.jpg" target="_blank" style="color:#9ca3af;text-decoration:underline;">Christopher Johnson</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" style="color:#9ca3af;text-decoration:underline;">CC BY-SA 2.0</a></p>
+        <div class="contenido-noticia">
+            <h3>El Barcelona, listo para una temporada de mucho éxito</h3>
+            <p>El FC Barcelona llega a la nueva temporada con una plantilla reforzada, un cuerpo técnico consolidado y objetivos ambiciosos tanto en liga como en competiciones internacionales.</p>
+            <p>Los aficionados esperan una campaña con buen juego colectivo, fichajes determinantes y jóvenes talentos listos para brillar.</p>
+            <span class="fecha-noticia">Publicado: 09 de junio 2026</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CARRUSEL DE NOTICIAS ================= -->
+<section id="noticias">
+    <h2 class="titulo">NOTICIAS DESTACADAS</h2>
+    <div class="container mb-5">
+        <div id="noticiasCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#noticiasCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#noticiasCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#noticiasCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#noticiasCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            </div>
+            <div class="carousel-inner rounded shadow-sm">
+                <div class="carousel-item active">
+                    <a href="https://www.espn.com.mx/futbol/espana/nota/_/id/16816131/real-madrid-julian-alvarez-oferta-150-millones-euros-atletico" target="_blank">
+                        <img src="https://a3.espncdn.com/combiner/i?img=%2Fmedia%2Fmotion%2Ffastclipper%2F2026%2F0609%2Fevc__20260609_no_event_name_c9e99afe_9298_4adb_a3e2_8be1b451d12c_12121%2Fevc__20260609_no_event_name_c9e99afe_9298_4adb_a3e2_8be1b451d12c_12121.jpg&w=1400&h=800&scale=crop&cquality=80&location=center&format=jpg" class="d-block w-100" alt="Atlético rechazó oferta">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                        <h5>Atlético rechazó 150M€ por Julián Álvarez</h5>
+                        <p><a href="https://www.espn.com.mx/futbol/espana/nota/_/id/16816131/real-madrid-julian-alvarez-oferta-150-millones-euros-atletico" target="_blank" style="color:#fff;text-decoration:underline">Leer en ESPN México</a></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16816684/mundial-2026-alcanzan-acuerdo-evitar-huelga-estadio-sofi" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1504805572947-34fad45aed93?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="SoFi Stadium">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                        <h5>Mundial 2026: se evita huelga en el SoFi Stadium</h5>
+                        <p><a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16816684/mundial-2026-alcanzan-acuerdo-evitar-huelga-estadio-sofi" target="_blank" style="color:#fff;text-decoration:underline">Leer en ESPN México</a></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16816517/mexico-abraza-rol-favorito-grupo-a-mundial-2026" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1542977272-9a7b6dbd9d02?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Aficion Mexico">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                        <h5>México abraza rol de favorito en su grupo para el Mundial 2026</h5>
+                        <p><a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16816517/mexico-abraza-rol-favorito-grupo-a-mundial-2026" target="_blank" style="color:#fff;text-decoration:underline">Leer en ESPN México</a></p>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16815688/top-5-partidos-primera-fecha-fase-grupos-mundial-2026" target="_blank">
+                        <img src="https://images.unsplash.com/photo-1546820389-44d77e1f3b31?auto=format&fit=crop&w=1400&q=80" class="d-block w-100" alt="Partidos Mundial">
+                    </a>
+                    <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2">
+                        <h5>Top 5 de partidos de la primera jornada del Mundial</h5>
+                        <p><a href="https://www.espn.com.mx/futbol/mundial/nota/_/id/16815688/top-5-partidos-primera-fecha-fase-grupos-mundial-2026" target="_blank" style="color:#fff;text-decoration:underline">Leer en ESPN México</a></p>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#noticiasCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#noticiasCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CANALES -->
+<section id="canales">
+    <h2 class="titulo">CANALES DEPORTIVOS</h2>
+    <div class="canales">
+        <div class="canal">
+            <div class="icono-canal"><i class="fa-solid fa-tv"></i></div>
+            <h3>ESPN</h3>
+            <p>Notas, transmisiones y análisis en vivo.</p>
+            <a class="btn-canal" href="https://www.espn.com" target="_blank">Visitar ESPN</a>
+        </div>
+        <div class="canal">
+            <div class="icono-canal"><i class="fa-solid fa-bolt"></i></div>
+            <h3>FOX SPORTS</h3>
+            <p>Lo último en highlights y opinión deportiva.</p>
+            <a class="btn-canal" href="https://www.foxsports.com" target="_blank">Visitar FOX</a>
+        </div>
+        <div class="canal">
+            <div class="icono-canal"><i class="fa-solid fa-globe"></i></div>
+            <h3>TUDN</h3>
+            <p>Contenido en español y cobertura regional.</p>
+            <a class="btn-canal" href="https://www.tudn.com" target="_blank">Visitar TUDN</a>
+        </div>
+        <div class="canal">
+            <div class="icono-canal"><i class="fa-solid fa-newspaper"></i></div>
+            <h3>MARCA</h3>
+            <p>Análisis profundo y columnas deportivas.</p>
+            <a class="btn-canal" href="https://www.marca.com" target="_blank">Visitar MARCA</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TIENDA ================= -->
+<section id="tienda">
+    <h2 class="titulo">TIENDA DEPORTIVA</h2>
+    <div class="productos">
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=80" alt="Saco de Boxeo">
+            <h3>Saco de Boxeo</h3>
+            <p class="precio">C$ 5000</p>
+            <button class="btn" onclick="agregarCarrito('Saco de Boxeo',5000)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80" alt="Balón de Basket">
+            <h3>Balón de Basket</h3>
+            <p class="precio">C$ 450</p>
+            <button class="btn" onclick="agregarCarrito('Balón de Basket',450)">Agregar al carrito</button>
+        </div>
+        <div class="producto">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80" alt="Pesas para entrenar">
+            <h3>Pesas para entrenar</h3>
+            <p class="precio">C$ 350</p>
+            <button class="btn" onclick="agregarCarrito('Pesas para entrenar',350)">Agregar al carrito</button>
+        </div>
+    </div>
+
+    <!-- ================= CARRITO ================= -->
+    <div id="carrito">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Carrito de Compras</h3>
+        <ul id="lista-carrito"></ul>
+        <div class="resumen-carrito">
+            <p><strong>Total:</strong> C$ <span id="total">0</span></p>
+        </div>
+        <div class="pago-tarjeta" style="margin-top:18px;">
+            <h4 style="margin-bottom:10px;color:#38bdf8;">Pagar con tarjeta</h4>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input type="text" id="cardNombre" placeholder="Nombre en la tarjeta" style="flex:2;padding:10px;border-radius:8px;border:none;outline:none;">
+                <input type="text" id="cardNumero" placeholder="Número de tarjeta" style="flex:2;padding:10px;border-radius:8px;border:none;outline:none;">
+                <input type="text" id="cardExp" placeholder="MM/AA" style="flex:1;padding:10px;border-radius:8px;border:none;outline:none;">
+                <input type="text" id="cardCvv" placeholder="CVV" style="flex:1;padding:10px;border-radius:8px;border:none;outline:none;">
+            </div>
+            <div style="margin-top:10px;">
+                <button class="btn" id="btnPagar" onclick="procesarPagoTarjeta()">Pagar con tarjeta</button>
+            </div>
+            <div style="margin-top:8px;">
+                <label style="font-size:14px;color:#e2e8f0;"><input type="checkbox" id="guardarTarjeta" style="margin-right:8px;"> Guardar esta tarjeta</label>
+                <button class="btn" type="button" onclick="usarTarjetaGuardada()" style="margin-left:8px;">Usar tarjeta guardada</button>
+                <button class="btn" type="button" onclick="borrarTarjetaGuardada()" style="margin-left:8px;background:#ef4444;border-color:#ef4444;">Eliminar tarjeta guardada</button>
+            </div>
+            <small id="mensaje-pago" style="display:block;margin-top:8px;color:#f97316;"></small>
+        </div>
+    </div>
+
+    <!-- ================= REGISTRO ================= -->
+    <div id="registro">
+        <h3><i class="fa-solid fa-receipt"></i> Registro de Productos Comprados</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Fecha</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-registro"></tbody>
+        </table>
+    </div>
+</section>
+ 
+<!-- EVENTOS -->
+<section id="eventos">
+    <h2 class="titulo">PRÓXIMOS EVENTOS</h2>
+    <div class="eventos">
+        <div class="evento">
+            <h3>Final de Champions</h3>
+            <p>Viernes 24 de Mayo</p>
+        </div>
+        <div class="evento">
+            <h3>Liga Nacional Nicaragua</h3>
+            <p>Martes 28 de Mayo</p>
+        </div>
+        <div class="evento">
+            <h3>Torneo de Boxeo</h3>
+            <p>Sábado 1 de Junio</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+    <h2 class="titulo">CONTACTO</h2>
+    <div class="contacto-box">
+        <p><strong>Teléfono:</strong> <a href="tel:86341652">86341652</a></p>
+        <p><strong>Correo:</strong> <a href="mailto:franciscomungia8@gmail.com">franciscomungia8@gmail.com</a></p>
+        <p>Si deseas información sobre noticias, tienda o eventos, contáctanos directamente.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="redes">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+</footer>
+
+<script>
+// Carrito de compras consolidado y control de pagos
+let carritoItems = [];
+
+function agregarCarrito(producto, precio){
+    const nombreTar = document.getElementById('cardNombre') ? document.getElementById('cardNombre').value.trim() : '';
+    const numTar = document.getElementById('cardNumero') ? document.getElementById('cardNumero').value.replace(/\s+/g,'') : '';
+    const expTar = document.getElementById('cardExp') ? document.getElementById('cardExp').value.trim() : '';
+    const cvvTar = document.getElementById('cardCvv') ? document.getElementById('cardCvv').value.trim() : '';
+    const saved = cargarTarjetaGuardada();
+    const canAdd = validarTarjetaSimple(numTar, expTar, cvvTar, nombreTar) || (!!saved && savedCardInUse);
+    if(!canAdd){
+        alert('Debes ingresar datos de tarjeta válidos antes de agregar productos al carrito.');
+        const nombreField = document.getElementById('cardNombre');
+        if(nombreField) nombreField.focus();
+        return;
+    }
+    carritoItems.push({producto, precio});
+    actualizarCarrito();
+    alert(producto + ' agregado al carrito');
+}
+
+function actualizarCarrito(){
+    const lista = document.getElementById('lista-carrito');
+    lista.innerHTML = '';
+    const total = carritoItems.reduce((sum, item) => sum + item.precio, 0);
+    carritoItems.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${item.producto} - C$ ${item.precio} <button class="btn-eliminar" type="button" onclick="eliminarItem(${index})">Quitar</button>`;
+        lista.appendChild(li);
+    });
+    document.getElementById('total').textContent = total;
+    updatePayButtonState();
+}
+
+function eliminarItem(index){
+    carritoItems.splice(index,1);
+    actualizarCarrito();
+}
+
+let savedCardInUse = false;
+
+function guardarTarjetaLocal(nombre, numero, exp){
+    try{
+        const last4 = String(numero).slice(-4);
+        const data = { nombre: nombre, last4: last4, exp: exp };
+        localStorage.setItem('savedCard', JSON.stringify(data));
+    }catch(e){ console.error('Error guardando tarjeta', e); }
+}
+
+function cargarTarjetaGuardada(){
+    try{
+        const raw = localStorage.getItem('savedCard');
+        if(!raw) return null;
+        return JSON.parse(raw);
+    }catch(e){ return null; }
+}
+
+function usarTarjetaGuardada(){
+    const saved = cargarTarjetaGuardada();
+    if(!saved){ alert('No hay tarjeta guardada'); return; }
+    const nombreField = document.getElementById('cardNombre');
+    const numeroField = document.getElementById('cardNumero');
+    const expField = document.getElementById('cardExp');
+    if(nombreField) nombreField.value = saved.nombre || '';
+    if(numeroField) numeroField.value = '**** **** ' + (saved.last4 || '');
+    if(expField) expField.value = saved.exp || '';
+    savedCardInUse = true;
+    alert('Usando tarjeta guardada (últimos 4 dígitos: ' + (saved.last4 || '') + ')');
+    updatePayButtonState();
+}
+
+function borrarTarjetaGuardada(){
+    localStorage.removeItem('savedCard');
+    alert('Tarjeta guardada eliminada');
+    savedCardInUse = false;
+    updatePayButtonState();
+}
+
+document.addEventListener('input', function(e){
+    if(e.target && e.target.id === 'cardNumero'){
+        savedCardInUse = false;
+    }
+    updatePayButtonState();
+});
+
+function updatePayButtonState(){
+    const btn = document.getElementById('btnPagar');
+    if(!btn) return;
+    const nombre = document.getElementById('cardNombre') ? document.getElementById('cardNombre').value.trim() : '';
+    const numero = document.getElementById('cardNumero') ? document.getElementById('cardNumero').value.replace(/\s+/g,'') : '';
+    const exp = document.getElementById('cardExp') ? document.getElementById('cardExp').value.trim() : '';
+    const cvv = document.getElementById('cardCvv') ? document.getElementById('cardCvv').value.trim() : '';
+    const saved = cargarTarjetaGuardada();
+    const total = carritoItems.reduce((sum, item) => sum + item.precio, 0);
+    const canPay = total > 0 && (validarTarjetaSimple(numero, exp, cvv, nombre) || (!!saved && savedCardInUse));
+    btn.disabled = !canPay;
+}
+
+function registrarCompra(nombre, precio){
+    const tabla = document.getElementById('tabla-registro');
+    const fecha = new Date().toLocaleDateString();
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${nombre}</td><td>C$ ${precio}</td><td>${fecha}</td>`;
+    tabla.appendChild(tr);
+}
+
+function procesarPagoTarjeta(){
+    const total = carritoItems.reduce((sum, item) => sum + item.precio, 0);
+    if(total <= 0){
+        alert('El carrito está vacío');
+        return;
+    }
+    let nombre = document.getElementById('cardNombre').value.trim();
+    let numero = document.getElementById('cardNumero').value.replace(/\s+/g,'');
+    let exp = document.getElementById('cardExp').value.trim();
+    let cvv = document.getElementById('cardCvv').value.trim();
+    const mensaje = document.getElementById('mensaje-pago');
+    mensaje.textContent = '';
+    const saved = cargarTarjetaGuardada();
+    const validNow = validarTarjetaSimple(numero, exp, cvv, nombre);
+    if(!validNow){
+        if(saved && savedCardInUse){
+            nombre = nombre || saved.nombre || '';
+            exp = exp || saved.exp || '';
+            numero = 'saved-****' + (saved.last4 || '');
+        } else {
+            mensaje.textContent = 'Datos de tarjeta inválidos. Verifica e intenta de nuevo.';
+            return;
+        }
+    }
+    const guardar = document.getElementById('guardarTarjeta') ? document.getElementById('guardarTarjeta').checked : false;
+    if(guardar && !(saved && savedCardInUse) && validNow){
+        guardarTarjetaLocal(nombre, numero, exp);
+    }
+    mensaje.style.color = '#a3e635';
+    mensaje.textContent = 'Procesando pago...';
+    setTimeout(() => {
+        carritoItems.forEach(item => registrarCompra(item.producto, item.precio));
+        carritoItems = [];
+        actualizarCarrito();
+        mensaje.textContent = 'Pago realizado con éxito. ¡Gracias por tu compra!';
+        document.getElementById('cardNombre').value = '';
+        document.getElementById('cardNumero').value = '';
+        document.getElementById('cardExp').value = '';
+        document.getElementById('cardCvv').value = '';
+        setTimeout(()=>{ mensaje.textContent = ''; mensaje.style.color = '#f97316'; }, 4000);
+        updatePayButtonState();
+    }, 1200);
+}
+
+function validarTarjetaSimple(numero, exp, cvv, nombre){
+    if(!numero || !exp || !cvv || !nombre) return false;
+    const numClean = numero.replace(/\s+/g,'');
